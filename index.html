@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>할 일 목록</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1>할 일</h1>
+        <p class="subtitle">추가 · 수정 · 삭제</p>
+      </header>
+
+      <form class="add-form" id="addForm" autocomplete="off">
+        <input
+          type="text"
+          id="todoInput"
+          class="add-input"
+          placeholder="새 할 일을 입력하세요"
+          maxlength="200"
+          required
+        />
+        <button type="submit" class="btn btn-primary">추가</button>
+      </form>
+
+      <p class="empty-message" id="emptyMessage" hidden>
+        할 일이 없습니다. 위에서 추가해 보세요.
+      </p>
+
+      <ul class="todo-list" id="todoList" aria-label="할 일 목록"></ul>
+
+      <footer class="footer" id="footer" hidden>
+        <span id="todoCount">0개</span>
+        <button type="button" class="btn-text" id="clearCompleted">
+          완료 항목 삭제
+        </button>
+      </footer>
+    </div>
+
+    <template id="todoItemTemplate">
+      <li class="todo-item" data-id="">
+        <label class="todo-check">
+          <input type="checkbox" class="todo-checkbox" />
+          <span class="checkmark" aria-hidden="true"></span>
+        </label>
+        <span class="todo-text"></span>
+        <input type="text" class="todo-edit-input" hidden maxlength="200" />
+        <div class="todo-actions">
+          <button type="button" class="btn-icon btn-edit" title="수정">수정</button>
+          <button type="button" class="btn-icon btn-delete" title="삭제">삭제</button>
+        </div>
+      </li>
+    </template>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
